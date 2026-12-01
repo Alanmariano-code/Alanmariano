@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GeoCalc: uma calculadora para descobrir a área de formas geométricas.">
+  <title>GeoCalc — Calculadora Geométrica</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="GeoCalc, página inicial">
+      <span class="brand__icon" aria-hidden="true">◈</span>
+      <span>GeoCalc</span>
+    </a>
+    <p class="site-header__tagline">Geometria simples, cálculo rápido.</p>
+  </header>
+
+  <main class="app">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="intro__eyebrow">CALCULADORA GEOMÉTRICA</p>
+      <h1 id="page-title">Encontre a área da sua forma</h1>
+      <p>Escolha uma figura geométrica para começar o cálculo.</p>
+    </section>
+
+    <section class="shape-section" aria-labelledby="shapes-title">
+      <h2 id="shapes-title">Escolha uma figura</h2>
+      <div class="shape-grid">
+        <button class="shape-card" type="button" data-shape="triangulo" aria-pressed="false">
+          <span class="shape-card__icon" aria-hidden="true">△</span>
+          <span class="shape-card__name">Triângulo</span>
+        </button>
+        <button class="shape-card" type="button" data-shape="retangulo" aria-pressed="false">
+          <span class="shape-card__icon" aria-hidden="true">▰</span>
+          <span class="shape-card__name">Retângulo</span>
+        </button>
+        <button class="shape-card" type="button" data-shape="quadrado" aria-pressed="false">
+          <span class="shape-card__icon" aria-hidden="true">□</span>
+          <span class="shape-card__name">Quadrado</span>
+        </button>
+        <button class="shape-card" type="button" data-shape="trapezio" aria-pressed="false">
+          <span class="shape-card__icon" aria-hidden="true">⏢</span>
+          <span class="shape-card__name">Trapézio</span>
+        </button>
+        <button class="shape-card" type="button" data-shape="circulo" aria-pressed="false">
+          <span class="shape-card__icon" aria-hidden="true">○</span>
+          <span class="shape-card__name">Círculo</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="calculator panel" aria-labelledby="calculator-title">
+        <h2 id="calculator-title">Calcular área</h2>
+        <p class="calculator__hint">Selecione uma figura acima para informar as medidas.</p>
+
+        <!-- O JavaScript adicionará os campos da figura escolhida nesta área. -->
+        <form id="calculator-form" novalidate>
+          <div id="measurement-fields"></div>
+          <button class="button button--primary" type="submit" disabled>
+            Calcular área
+          </button>
+        </form>
+
+        <!-- aria-live anuncia o resultado ou uma mensagem de validação a leitores de tela. -->
+        <div id="result" class="result" aria-live="polite" aria-atomic="true">
+          <p>Seu resultado aparecerá aqui.</p>
+        </div>
+      </section>
+
+      <section class="history panel" aria-labelledby="history-title">
+        <div class="history__header">
+          <h2 id="history-title">Histórico</h2>
+          <button id="clear-history" class="button button--secondary" type="button">
+            Limpar histórico
+          </button>
+        </div>
+        <p id="history-empty">Os cálculos realizados aparecerão aqui.</p>
+        <ol id="history-list" aria-live="polite"></ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>GeoCalc <span aria-hidden="true">·</span> Aprendendo geometria, um cálculo por vez.</p>
+  </footer>
+</body>
+</html>
