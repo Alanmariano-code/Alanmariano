@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b12">
+  <meta name="description" content="Encontre oportunidades e gerencie vagas de emprego em um só lugar.">
+  <title>VagaSpace — Sistema de Vagas de Emprego</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="VagaSpace, página inicial">
+      <span class="brand-mark" aria-hidden="true">v.</span>
+      <span>vaga<span class="brand-accent">space</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Menu principal">
+      <a class="nav-link active" href="#vagas">Vagas</a>
+      <a class="nav-link" href="#sobre">Sobre o sistema</a>
+    </nav>
+    <a class="topbar-action" href="#vagas">
+      <span class="online-dot" aria-hidden="true"></span>
+      Painel de oportunidades
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" id="sobre">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> SEU PRÓXIMO PASSO COMEÇA AQUI</div>
+        <h1>O talento certo<br>encontra <span class="gradient-text">oportunidades.</span></h1>
+        <p>Descubra vagas, conheça novos desafios e dê o próximo passo na sua carreira.</p>
+        <a class="button button-primary hero-button" href="#vagas">
+          Explorar vagas <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="hero-symbol">v<span>.</span></div>
+        <div class="float-card float-card-top"><span class="float-icon">✦</span> Novas possibilidades</div>
+        <div class="float-card float-card-bottom"><span class="float-check">✓</span> Seu próximo capítulo</div>
+      </div>
+      <div class="hero-bottom">
+        <span>OPORTUNIDADES QUE MOVEM</span>
+        <span class="hero-bottom-line"></span>
+        <span class="hero-bottom-index">01 — 03</span>
+      </div>
+    </section>
+
+    <section class="jobs-section" id="vagas">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> ENCONTRE SEU LUGAR</div>
+          <h2>Vagas em <span class="gradient-text">destaque</span></h2>
+          <p class="section-description">Oportunidades selecionadas para impulsionar sua carreira.</p>
+        </div>
+        <button class="button button-primary create-button" id="create-job-button" type="button">
+          <span class="plus-icon" aria-hidden="true">+</span> Publicar vaga
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Buscar vagas</span>
+          <input id="search-input" type="search" placeholder="Buscar por cargo ou descrição..." autocomplete="off">
+          <kbd>⌘ K</kbd>
+        </label>
+        <span class="results-count" id="results-count" aria-live="polite"></span>
+      </div>
+
+      <div class="job-grid" id="job-list" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">⌕</div>
+        <h3 id="empty-title">Ainda não há vagas por aqui</h3>
+        <p id="empty-description">Publique a primeira oportunidade e encontre novos talentos.</p>
+        <button class="button button-secondary" id="empty-create-button" type="button">Criar uma vaga</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#" aria-label="VagaSpace">
+      <span class="brand-mark" aria-hidden="true">v.</span>
+      <span>vaga<span class="brand-accent">space</span></span>
+    </a>
+    <p>Conectando talentos a novas possibilidades.</p>
+    <span class="footer-copy">© 2025 VagaSpace</span>
+  </footer>
+
+  <dialog class="app-dialog" id="app-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-content" id="dialog-content"></div>
+  </dialog>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
