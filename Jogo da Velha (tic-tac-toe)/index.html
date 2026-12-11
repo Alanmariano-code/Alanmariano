@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a12">
+  <meta name="description" content="NEXUS TIC-TAC-TOE: desafie alguém em uma partida futurista da velha guarda.">
+  <title>NEXUS TIC-TAC-TOE | Play beyond</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient--one" aria-hidden="true"></div>
+  <div class="ambient ambient--two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Nexus Tic-Tac-Toe, início">
+      <span class="brand__mark" aria-hidden="true">N<span>✳</span></span>
+      <span class="brand__name">NEXUS<span> TIC-TAC-TOE</span></span>
+    </a>
+    <div class="header-status"><span class="status-dot"></span> ARENA ONLINE</div>
+  </header>
+
+  <main class="app-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span></span> ESTRATÉGIA. PRECISÃO. VITÓRIA.</p>
+      <h1 id="page-title">PLAY <span>BEYOND.</span></h1>
+      <p class="intro__copy">Uma batalha clássica. Um novo universo.</p>
+    </section>
+
+    <section class="game-layout" aria-label="Jogo da velha">
+      <aside class="side-panel player-panel panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-label">CONFIGURAÇÃO</p>
+            <h2>Jogadores</h2>
+          </div>
+          <span class="panel-icon" aria-hidden="true">⌘</span>
+        </div>
+
+        <form id="players-form" class="players-form">
+          <label class="player-input player-input--x" for="player-x">
+            <span class="input-symbol" aria-hidden="true">X</span>
+            <span class="input-content">
+              <span class="input-label">JOGADOR 01 <span>· X</span></span>
+              <input id="player-x" name="playerX" type="text" maxlength="18" value="Jogador 1" autocomplete="off" aria-label="Nome do jogador X">
+            </span>
+          </label>
+          <label class="player-input player-input--o" for="player-o">
+            <span class="input-symbol" aria-hidden="true">O</span>
+            <span class="input-content">
+              <span class="input-label">JOGADOR 02 <span>· O</span></span>
+              <input id="player-o" name="playerO" type="text" maxlength="18" value="Jogador 2" autocomplete="off" aria-label="Nome do jogador O">
+            </span>
+          </label>
+          <button class="button button--secondary start-button" type="submit">ATUALIZAR JOGADORES <span aria-hidden="true">↗</span></button>
+        </form>
+
+        <div class="player-cards" aria-label="Jogadores da partida">
+          <div class="player-card" id="player-card-x">
+            <span class="player-card__symbol symbol-x">X</span>
+            <span class="player-card__details"><span class="player-card__name" id="display-name-x">Jogador 1</span><span class="player-card__role">PRIMEIRO JOGADOR</span></span>
+            <span class="player-card__score" id="score-x">0</span>
+          </div>
+          <div class="player-card" id="player-card-o">
+            <span class="player-card__symbol symbol-o">O</span>
+            <span class="player-card__details"><span class="player-card__name" id="display-name-o">Jogador 2</span><span class="player-card__role">SEGUNDO JOGADOR</span></span>
+            <span class="player-card__score" id="score-o">0</span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="board-panel panel" aria-label="Área da partida">
+        <div class="board-topline">
+          <span class="section-label">ARENA PRINCIPAL</span>
+          <span class="round-tag"><span class="status-dot"></span> ROUND <span id="round-number">01</span></span>
+        </div>
+
+        <div class="turn-indicator" id="turn-indicator" aria-live="polite">
+          <span class="turn-indicator__symbol symbol-x" id="turn-symbol">X</span>
+          <span><span class="turn-label" id="turn-label">VEZ DE JOGAR</span><strong id="turn-name">Jogador 1</strong></span>
+        </div>
+
+        <div class="board" id="board" role="grid" aria-label="Tabuleiro 3 por 3">
+          <button class="cell" type="button" role="gridcell" data-index="0" aria-label="Casa 1, vazia"></button>
+          <button class="cell" type="button" role="gridcell" data-index="1" aria-label="Casa 2, vazia"></button>
+          <button class="cell" type="button" role="gridcell" data-index="2" aria-label="Casa 3, vazia"></button>
+          <button class="cell" type="button" role="gridcell" data-index="3" aria-label="Casa 4, vazia"></button>
+          <button class="cell" type="button" role="gridcell" data-index="4" aria-label="Casa 5, vazia"></button>
+          <button class="cell" type="button" role="gridcell" data-index="5" aria-label="Casa 6, vazia"></button>
+          <button class="cell" type="button" role="gridcell" data-index="6" aria-label="Casa 7, vazia"></button>
+          <button class="cell" type="button" role="gridcell" data-index="7" aria-label="Casa 8, vazia"></button>
+          <button class="cell" type="button" role="gridcell" data-index="8" aria-label="Casa 9, vazia"></button>
+        </div>
+
+        <p class="game-message" id="game-message" aria-live="polite">A arena está pronta. Faça seu primeiro movimento.</p>
+        <div class="board-actions">
+          <button class="button button--primary" id="restart-button" type="button"><span aria-hidden="true">↻</span> REINICIAR PARTIDA</button>
+          <button class="button button--quiet" id="new-game-button" type="button">NOVA PARTIDA <span aria-hidden="true">＋</span></button>
+        </div>
+      </section>
+
+      <aside class="side-panel stats-panel panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-label">SEU DESEMPENHO</p>
+            <h2>Placar</h2>
+          </div>
+          <span class="panel-icon" aria-hidden="true">▤</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card stat-card--x"><span class="stat-card__label">VITÓRIAS X</span><strong id="wins-x">0</strong><span class="stat-card__glow" aria-hidden="true"></span></div>
+          <div class="stat-card stat-card--o"><span class="stat-card__label">VITÓRIAS O</span><strong id="wins-o">0</strong><span class="stat-card__glow" aria-hidden="true"></span></div>
+          <div class="stat-card stat-card--draw"><span class="stat-card__label">EMPATES</span><strong id="draw-count">0</strong><span class="stat-card__glow" aria-hidden="true"></span></div>
+        </div>
+
+        <div class="history">
+          <div class="history__heading"><h3>Últimas partidas</h3><span id="history-count">0</span></div>
+          <ol class="history-list" id="history-list">
+            <li class="history-empty">Sua primeira partida começa agora.</li>
+          </ol>
+        </div>
+
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
+          <span class="sound-toggle__icon" aria-hidden="true">♫</span>
+          <span class="sound-toggle__text">EFEITOS SONOROS</span>
+          <span class="toggle-track" aria-hidden="true"><span></span></span>
+        </button>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2025 NEXUS ARENA</span>
+    <span class="footer-center"><span></span> DESIGNED FOR THE NEXT MOVE <span></span></span>
+    <span>DEVELOPED WITH <b>HTML</b>, <b>CSS</b> &amp; <b>JAVASCRIPT</b></span>
+  </footer>
+
+  <dialog class="result-dialog" id="result-dialog" aria-labelledby="result-title">
+    <div class="dialog-card">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Fechar mensagem">×</button>
+      <div class="dialog-emblem" id="dialog-emblem" aria-hidden="true">✦</div>
+      <p class="eyebrow" id="dialog-eyebrow">FIM DE JOGO</p>
+      <h2 id="result-title">VITÓRIA!</h2>
+      <p class="dialog-message" id="dialog-message"></p>
+      <button class="button button--primary" id="dialog-rematch" type="button">JOGAR NOVAMENTE <span aria-hidden="true">↗</span></button>
+    </div>
+  </dialog>
+</body>
+</html>
