@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Estatística</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+        color: #1f2937;
+        background: #f3f4f6;
+      }
+
+      body {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 32px 20px;
+      }
+
+      h1 {
+        margin-bottom: 8px;
+      }
+
+      .intro {
+        margin-top: 0;
+        color: #4b5563;
+      }
+
+      .calculations {
+        display: grid;
+        gap: 16px;
+        margin-top: 24px;
+      }
+
+      form {
+        padding: 20px;
+        border: 1px solid #d1d5db;
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 650;
+      }
+
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #9ca3af;
+        border-radius: 6px;
+        font: inherit;
+      }
+
+      button {
+        margin-top: 12px;
+        padding: 9px 14px;
+        border: 0;
+        border-radius: 6px;
+        color: #fff;
+        background: #1d4ed8;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #1e40af;
+      }
+
+      output {
+        display: block;
+        min-height: 1.5em;
+        margin-top: 12px;
+        font-weight: 600;
+      }
+
+      output[data-error="true"] {
+        color: #b91c1c;
+      }
+    </style>
+    <script src="estatistica.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Calculadora de Estatística</h1>
+      <p class="intro">
+        Informe os valores para calcular média, mediana ou moda. Use ponto para
+        separar a parte decimal.
+      </p>
+
+      <section class="calculations" aria-label="Operações estatísticas">
+        <form data-operation="media">
+          <label for="media-valores">Média aritmética simples</label>
+          <input
+            id="media-valores"
+            name="valores"
+            placeholder="Ex.: 2, 6, 3, 7, 4"
+            required
+          />
+          <button type="submit">Calcular média</button>
+          <output aria-live="polite"></output>
+        </form>
+
+        <form data-operation="mediaPonderada">
+          <label for="ponderada-valores">Média aritmética ponderada</label>
+          <input
+            id="ponderada-valores"
+            name="valores"
+            placeholder="Ex.: 7:2, 9:5, 3:1 (valor:peso)"
+            required
+          />
+          <button type="submit">Calcular média ponderada</button>
+          <output aria-live="polite"></output>
+        </form>
+
+        <form data-operation="mediana">
+          <label for="mediana-valores">Mediana</label>
+          <input
+            id="mediana-valores"
+            name="valores"
+            placeholder="Ex.: 2, 4, 5, 7, 42, 99"
+            required
+          />
+          <button type="submit">Calcular mediana</button>
+          <output aria-live="polite"></output>
+        </form>
+
+        <form data-operation="moda">
+          <label for="moda-valores">Moda</label>
+          <input
+            id="moda-valores"
+            name="valores"
+            placeholder="Ex.: 1, 1, 5, 4, 4, 4"
+            required
+          />
+          <button type="submit">Calcular moda</button>
+          <output aria-live="polite"></output>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
